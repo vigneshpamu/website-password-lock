@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Website Password Lock - Settings</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>🔒 Website Lock</h1>
+      <p class="subtitle">Password protect specific websites</p>
+    </header>
+
+    <!-- Password Section -->
+    <section class="section">
+      <h2>Password Settings</h2>
+      <div class="password-status" id="password-status">
+        <span class="status-indicator" id="status-indicator"></span>
+        <span id="status-text">No password set</span>
+      </div>
+
+      <form id="password-form" class="form">
+        <div id="current-password-group" class="form-group" style="display: none;">
+          <label for="current-password">Current Password</label>
+          <input
+            type="password"
+            id="current-password"
+            class="input"
+            placeholder="Enter current password"
+          >
+        </div>
+        <div class="form-group">
+          <label for="new-password">New Password</label>
+          <input
+            type="password"
+            id="new-password"
+            class="input"
+            placeholder="Enter new password"
+          >
+        </div>
+        <div class="form-group">
+          <label for="confirm-password">Confirm Password</label>
+          <input
+            type="password"
+            id="confirm-password"
+            class="input"
+            placeholder="Confirm new password"
+          >
+        </div>
+        <button type="submit" class="btn btn-primary" id="save-password-btn">
+          Set Password
+        </button>
+      </form>
+    </section>
+
+    <!-- Locked Websites Section -->
+    <section class="section">
+      <h2>Locked Websites</h2>
+      <p class="help-text">Add websites you want to protect with a password</p>
+
+      <form id="website-form" class="form">
+        <div class="form-group">
+          <label for="website-url">Website URL</label>
+          <input
+            type="text"
+            id="website-url"
+            class="input"
+            placeholder="e.g., facebook.com or www.twitter.com"
+          >
+        </div>
+        <button type="submit" class="btn btn-secondary">
+          Add Website
+        </button>
+      </form>
+
+      <div class="websites-list-container">
+        <div id="websites-list" class="websites-list">
+          <!-- Websites will be dynamically added here -->
+        </div>
+        <div id="no-websites" class="no-websites">
+          No websites locked yet
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+      <p class="warning">
+        ⚠️ Forgot your password? Reinstall the extension to reset.
+      </p>
+    </footer>
+  </div>
+
+  <!-- Password Verification Modal -->
+  <div id="verify-modal" class="modal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <div class="modal-icon">🔐</div>
+        <h3>Verify Password</h3>
+        <p class="modal-subtitle">Enter your password to continue</p>
+      </div>
+      <form id="verify-form" class="modal-form">
+        <div class="form-group">
+          <input
+            type="password"
+            id="verify-password-input"
+            class="input"
+            placeholder="Enter your password"
+            autofocus
+          >
+        </div>
+        <div class="modal-actions">
+          <button type="button" class="btn btn-secondary" id="verify-cancel">
+            Cancel
+          </button>
+          <button type="submit" class="btn btn-primary">
+            Verify
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>
